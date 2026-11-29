@@ -18,6 +18,7 @@ const DIAGRAM_TYPES = {
   gantt: () => import("./gantt.js"),
   quadrantChart: () => import("./quadrant.js"),
   timeline: () => import("./timeline.js"),
+  mindmap: () => import("./mindmap.js"),
 } satisfies Partial<Record<ParsedDiagramModel["type"], () => Promise<unknown>>>;
 
 /** Pele's diagram types converted to Excalidraw elements (others become images) */
@@ -45,6 +46,7 @@ const GRAPH_DIAGRAM_TYPES: Record<
   gantt: "gantt",
   quadrant: "quadrantChart",
   timeline: "timeline",
+  mindmap: "mindmap",
 };
 
 /** Converts a graph (but not an image) with its diagram type's converter. */
