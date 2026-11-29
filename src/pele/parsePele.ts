@@ -21,6 +21,10 @@ import {
   Gantt,
   QuadrantChart,
   Timeline,
+  MindMap,
+  Requirement,
+  Architecture,
+  Kanban,
   type MermaidConfig,
 } from "../interfaces.js";
 import { withLineBreakFallback } from "../text.js";
@@ -385,6 +389,10 @@ export const parsePele = async (
   | Gantt
   | QuadrantChart
   | Timeline
+  | MindMap
+  | Requirement
+  | Architecture
+  | Kanban
   | GraphImage
 > => {
   config = resolveElbow(definition, config);
@@ -439,6 +447,35 @@ export const parsePele = async (
       }
       case "quadrantChart": {
         return (await layOutQuadrant(model, parsedDefinition, config)).chart;
+      }
+      case "requirement": {
+        const { parsePeleRequirement } = await loadDiagramType("requirement");
+        const { svg } = render(model, getModelRenderOptions(model, config));
+        return parsePeleRequirement(parseSvg(svg), {
+          fontSize: config.fontSize ?? DEFAULT_FONT_SIZE,
+          measureText: measureExcalifontText,
+        });
+      }
+      case "kanban": {
+        const { parsePeleKanban } = await loadDiagramType("kanban");
+        const { svg } = render(model, getModelRenderOptions(model, config));
+        return parsePeleKanban(model as never, parseSvg(svg), {
+          fontSize: config.fontSize ?? DEFAULT_FONT_SIZE,
+        });
+      }
+      case "architecture": {
+        const { parsePeleArchitecture } = await loadDiagramType("architecture");
+        const { svg } = render(model, getModelRenderOptions(model, config));
+        return parsePeleArchitecture(model as never, parseSvg(svg), {
+          fontSize: config.fontSize ?? DEFAULT_FONT_SIZE,
+        });
+      }
+      case "mindmap": {
+        const { parsePeleMindMap } = await loadDiagramType("mindmap");
+        const { svg } = render(model, getModelRenderOptions(model, config));
+        return parsePeleMindMap(model, parseSvg(svg), {
+          fontSize: config.fontSize ?? DEFAULT_FONT_SIZE,
+        });
       }
       case "timeline": {
         const { parsePeleTimeline } = await loadDiagramType("timeline");
