@@ -335,6 +335,49 @@ export interface TimelinePeriod extends TimelineBox {
   events: TimelineBox[];
 }
 
+/** A group, service or junction of an architecture diagram, where Pele placed it */
+export interface ArchitectureBox {
+  id: string;
+  kind: "group" | "service" | "junction";
+  icon?: string;
+  title?: string;
+  /** The group it's in */
+  parent?: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  /** Pele's icon, as a standalone SVG, and where it is */
+  iconSvg?: string;
+  iconBounds?: { x: number; y: number; width: number; height: number };
+  /** The top center of its title */
+  labelPosition?: Position;
+}
+
+export interface ArchitectureEdge {
+  from: string;
+  /** The side it leaves from: L, R, T or B */
+  fromSide: string;
+  /** An arrowhead at this end */
+  fromArrow: boolean;
+  /** `{group}`: it joins the group the service is in */
+  fromGroup: boolean;
+  to: string;
+  toSide: string;
+  toArrow: boolean;
+  toGroup: boolean;
+  title?: string;
+  route: Position[];
+}
+
+/** An architecture diagram (`architecture-beta`). */
+export interface Architecture {
+  type: "architecture";
+  boxes: ArchitectureBox[];
+  edges: ArchitectureEdge[];
+  fontSize: number;
+}
+
 /** A requirement or an element of a requirement diagram, where Pele placed it */
 export interface RequirementBox {
   id: string;

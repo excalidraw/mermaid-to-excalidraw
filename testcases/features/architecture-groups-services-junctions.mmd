@@ -1,0 +1,12 @@
+architecture-beta
+  group api(cloud)[API]
+  group store(database)[Storage] in api
+  service db(database)[Database] in store
+  service disk1(disk)[Disk] in store
+  service server(server)[Server] in api
+  service gateway(internet)[Gateway]
+  junction j in api
+  db:L --> R:server
+  disk1:T -- B:db
+  server:B <-- T:j
+  gateway:R -- L:server{group}

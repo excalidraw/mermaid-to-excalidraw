@@ -19,6 +19,7 @@ const DIAGRAM_TYPES = {
   quadrantChart: () => import("./quadrant.js"),
   timeline: () => import("./timeline.js"),
   mindmap: () => import("./mindmap.js"),
+  architecture: () => import("./architecture.js"),
   requirement: () => import("./requirement.js"),
 } satisfies Partial<Record<ParsedDiagramModel["type"], () => Promise<unknown>>>;
 
@@ -48,6 +49,7 @@ const GRAPH_DIAGRAM_TYPES: Record<
   quadrant: "quadrantChart",
   timeline: "timeline",
   mindmap: "mindmap",
+  architecture: "architecture",
   requirement: "requirement",
 };
 

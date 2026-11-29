@@ -23,6 +23,7 @@ import {
   Timeline,
   MindMap,
   Requirement,
+  Architecture,
   type MermaidConfig,
 } from "../interfaces.js";
 import { withLineBreakFallback } from "../text.js";
@@ -389,6 +390,7 @@ export const parsePele = async (
   | Timeline
   | MindMap
   | Requirement
+  | Architecture
   | GraphImage
 > => {
   config = resolveElbow(definition, config);
@@ -450,6 +452,13 @@ export const parsePele = async (
         return parsePeleRequirement(parseSvg(svg), {
           fontSize: config.fontSize ?? DEFAULT_FONT_SIZE,
           measureText: measureExcalifontText,
+        });
+      }
+      case "architecture": {
+        const { parsePeleArchitecture } = await loadDiagramType("architecture");
+        const { svg } = render(model, getModelRenderOptions(model, config));
+        return parsePeleArchitecture(model as never, parseSvg(svg), {
+          fontSize: config.fontSize ?? DEFAULT_FONT_SIZE,
         });
       }
       case "mindmap": {
