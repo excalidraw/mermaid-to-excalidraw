@@ -335,6 +335,43 @@ export interface TimelinePeriod extends TimelineBox {
   events: TimelineBox[];
 }
 
+/** How Mermaid draws a mindmap node (`[]` square, `()` rounded, `(())` circle, `))((` bang, `)(` cloud, `{{}}` hexagon) */
+export type MindMapShape =
+  | "default"
+  | "square"
+  | "rounded"
+  | "circle"
+  | "bang"
+  | "cloud"
+  | "hexagon";
+
+export interface MindMapNode {
+  /** The element id */
+  id: string;
+  /** The id the definition gives the node (`root` in `root((AK))`) */
+  mermaidId: string;
+  label: string;
+  shape: MindMapShape;
+  /** Drawn as text without a box (a default node below the first level) */
+  plain: boolean;
+  icon?: string;
+  /** Its branch's color */
+  color?: string;
+  depth: number;
+  /** The parent's element id; none for the root */
+  parent?: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/** A mindmap: its nodes, each placed where Pele laid it out, in tree order. */
+export interface MindMap {
+  type: "mindmap";
+  nodes: MindMapNode[];
+}
+
 /** A timeline, its parts listed in the order they're drawn (back to front). */
 export interface Timeline {
   type: "timeline";
