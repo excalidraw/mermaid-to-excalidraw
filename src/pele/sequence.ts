@@ -20,6 +20,11 @@ import {
   getShapeBounds,
   getStyleColor,
 } from "./svg.js";
+import type { MarkerKind } from "./svg.js";
+
+/** The Excalidraw arrowhead for a message head Pele drew */
+const messageArrowhead = (kind?: MarkerKind) =>
+  kind === "open" ? "arrow" : kind === "cross" ? "bar" : "triangle";
 
 export interface PeleSequenceOptions {
   fontSize: number;
@@ -228,8 +233,15 @@ const parseMessages = (
         strokeStyle: edge.line.hasAttribute("stroke-dasharray")
           ? "dotted"
           : "solid",
-        startArrowhead: edge.hasStartMarker ? "arrow" : null,
-        endArrowhead: edge.hasEndMarker ? "arrow" : null,
+        // The head says the message type: Mermaid's filled triangle (`->>`),
+        // open chevron (async `-)`) and cross (`-x`, a bar: Excalidraw has no
+        // cross)
+        startArrowhead: edge.hasStartMarker
+          ? messageArrowhead(edge.startMarkerKind)
+          : null,
+        endArrowhead: edge.hasEndMarker
+          ? messageArrowhead(edge.endMarkerKind)
+          : null,
       });
 
       const number = group.querySelector(".pele-sequence-number");
