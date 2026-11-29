@@ -31,6 +31,7 @@ import { kanbanToExcalidrawSkeletonConvertor } from "./converter/types/kanban.js
 import { c4ToExcalidrawSkeletonConvertor } from "./converter/types/c4.js";
 import { requirementToExcalidrawSkeletonConvertor } from "./converter/types/requirement.js";
 import { normalizeLinearElementPoints } from "./utils.js";
+import { withMermaidHints } from "./metadata.js";
 
 /**
  * Converts a graph with the converters of all diagram types, synchronously
@@ -120,5 +121,5 @@ export const graphToExcalidraw = (
     }
   })();
 
-  return normalizeLinearElementPoints(result);
+  return withMermaidHints(normalizeLinearElementPoints(result), graph.type);
 };

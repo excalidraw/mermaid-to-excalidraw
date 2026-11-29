@@ -51,6 +51,18 @@ describe("bundles", () => {
       [...loaded].flatMap(getTypes),
       "diagram types loaded with `parseMermaidToExcalidraw`"
     ).toEqual([]);
+    // nor the way back, which has its own entry point
+    const loadedInputs = [...loaded].flatMap((chunk) =>
+      Object.keys(outputs[chunk].inputs).map((input) =>
+        path.relative(ROOT, path.resolve(input))
+      )
+    );
+    expect(
+      loadedInputs.filter((input) => input.startsWith("src/reverse/")),
+      "reverse modules loaded with `parseMermaidToExcalidraw`"
+    ).toEqual([]);
+    // and every chunk the entry loads is the main package's own code
+    expect(loadedInputs.length).toBeGreaterThan(0);
 
     // a chunk per diagram type, with its code only
     const types = Object.keys(outputs).map((chunk) => new Set(getTypes(chunk)));
