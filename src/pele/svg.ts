@@ -584,10 +584,29 @@ export const getRoutePosition = (route: Position[], point: Position) => {
   return length ? closest.length / length : 0.5;
 };
 
+/**
+ * How Pele drew an arrowhead: a filled triangle (`->>`), an open chevron
+ * (`-)`, async), a cross (`-x`), or a circle.
+ */
+export type MarkerKind = "triangle" | "open" | "cross" | "circle";
+
 interface MarkerShape {
   points: Position[];
   radius: number;
+  kind: MarkerKind;
 }
+
+const getMarkerKind = (marker: Element): MarkerKind => {
+  if (marker.tagName.toLowerCase() === "circle") {
+    return "circle";
+  }
+  const d = marker.getAttribute("d") || "";
+  if (/z/i.test(d)) {
+    return "triangle";
+  }
+  // Two strokes, as in M..L..M..L..
+  return (d.match(/M/gi) || []).length > 1 ? "cross" : "open";
+};
 
 const getMarkerShape = (marker: Element, root: Element): MarkerShape => {
   const offset = getOffset(marker, root);
@@ -601,6 +620,7 @@ const getMarkerShape = (marker: Element, root: Element): MarkerShape => {
       y: point.y + offset.y,
     })),
     radius: isCircle ? numberAttr(marker, "r") : 0,
+    kind: getMarkerKind(marker),
   };
 };
 
