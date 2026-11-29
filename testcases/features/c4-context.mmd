@@ -1,0 +1,11 @@
+C4Context
+  title Online shop
+  Person(customer, "Customer", "Buys products")
+  Enterprise_Boundary(b0, "Shop company") {
+    System(shop, "Online shop", "Catalog, cart, checkout")
+    SystemDb(db, "Orders", "PostgreSQL")
+  }
+  System_Ext(mail, "Mail provider", "Sends email")
+  Rel(customer, shop, "buys from", "HTTPS")
+  Rel(shop, db, "reads/writes")
+  BiRel(shop, mail, "sends via")

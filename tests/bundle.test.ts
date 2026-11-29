@@ -58,11 +58,16 @@ describe("bundles", () => {
       expect(chunkTypes.size).toBeLessThanOrEqual(1);
     }
     expect(types.flatMap((chunkTypes) => [...chunkTypes]).sort()).toEqual([
+      "architecture",
+      "c4",
       "class",
       "er",
       "flowchart",
       "gantt",
+      "kanban",
+      "mindmap",
       "quadrant",
+      "requirement",
       "sequence",
       "state",
       "timeline",

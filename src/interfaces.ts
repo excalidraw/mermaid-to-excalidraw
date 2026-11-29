@@ -335,6 +335,193 @@ export interface TimelinePeriod extends TimelineBox {
   events: TimelineBox[];
 }
 
+/** A person, system, container or component of a C4 diagram */
+export interface C4Shape {
+  /** Its alias */
+  id: string;
+  /** Pele's kind, e.g. `person`, `system_db`, `external_container` */
+  kind: string;
+  label: string;
+  descr?: string;
+  techn?: string;
+  /** The «stereotype» Pele shows */
+  stereotype?: string;
+  /** The boundary it's in */
+  parent?: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface C4Boundary {
+  id: string;
+  label: string;
+  /** ENTERPRISE, SYSTEM, CONTAINER or a custom type */
+  type: string;
+  parent?: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface C4Rel {
+  /** `rel`, `birel`, `rel_u`, … */
+  type: string;
+  from: string;
+  to: string;
+  label?: string;
+  techn?: string;
+  descr?: string;
+  route: Position[];
+}
+
+/** A C4 diagram (C4Context, C4Container, C4Component, …). */
+export interface C4 {
+  type: "c4";
+  c4Type: string;
+  title?: string;
+  shapes: C4Shape[];
+  boundaries: C4Boundary[];
+  rels: C4Rel[];
+  fontSize: number;
+}
+
+export interface KanbanColumn {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface KanbanCard extends KanbanColumn {
+  /** Its column's id */
+  column: string;
+  ticket?: string;
+  priority?: string;
+  assigned?: string;
+}
+
+/** A kanban board: its columns and their cards, where Pele placed them. */
+export interface Kanban {
+  type: "kanban";
+  columns: KanbanColumn[];
+  cards: KanbanCard[];
+  fontSize: number;
+}
+
+/** A group, service or junction of an architecture diagram, where Pele placed it */
+export interface ArchitectureBox {
+  id: string;
+  kind: "group" | "service" | "junction";
+  icon?: string;
+  title?: string;
+  /** The group it's in */
+  parent?: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  /** Pele's icon, as a standalone SVG, and where it is */
+  iconSvg?: string;
+  iconBounds?: { x: number; y: number; width: number; height: number };
+  /** The top center of its title */
+  labelPosition?: Position;
+}
+
+export interface ArchitectureEdge {
+  from: string;
+  /** The side it leaves from: L, R, T or B */
+  fromSide: string;
+  /** An arrowhead at this end */
+  fromArrow: boolean;
+  /** `{group}`: it joins the group the service is in */
+  fromGroup: boolean;
+  to: string;
+  toSide: string;
+  toArrow: boolean;
+  toGroup: boolean;
+  title?: string;
+  route: Position[];
+}
+
+/** An architecture diagram (`architecture-beta`). */
+export interface Architecture {
+  type: "architecture";
+  boxes: ArchitectureBox[];
+  edges: ArchitectureEdge[];
+  fontSize: number;
+}
+
+/** A requirement or an element of a requirement diagram, where Pele placed it */
+export interface RequirementBox {
+  id: string;
+  /** The keyword declaring it: `requirement`, `functionalRequirement`, …, `element` */
+  kind: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  /** Where the line under its name is */
+  dividerY?: number;
+}
+
+export type RequirementText = Text & {
+  role: "stereotype" | "name" | "field" | "value";
+  /** The box's id */
+  box: string;
+  /** A field's name as Pele shows it, e.g. `Verification` */
+  key?: string;
+};
+
+/** A requirement diagram: boxes, their texts, and relationship arrows. */
+export interface Requirement {
+  type: "requirement";
+  boxes: RequirementBox[];
+  texts: RequirementText[];
+  arrows: (Arrow & { relation: string; src?: string; dst?: string })[];
+}
+
+/** How Mermaid draws a mindmap node (`[]` square, `()` rounded, `(())` circle, `))((` bang, `)(` cloud, `{{}}` hexagon) */
+export type MindMapShape =
+  | "default"
+  | "square"
+  | "rounded"
+  | "circle"
+  | "bang"
+  | "cloud"
+  | "hexagon";
+
+export interface MindMapNode {
+  /** The element id */
+  id: string;
+  /** The id the definition gives the node (`root` in `root((AK))`) */
+  mermaidId: string;
+  label: string;
+  shape: MindMapShape;
+  /** Drawn as text without a box (a default node below the first level) */
+  plain: boolean;
+  icon?: string;
+  /** Its branch's color */
+  color?: string;
+  depth: number;
+  /** The parent's element id; none for the root */
+  parent?: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/** A mindmap: its nodes, each placed where Pele laid it out, in tree order. */
+export interface MindMap {
+  type: "mindmap";
+  nodes: MindMapNode[];
+}
+
 /** A timeline, its parts listed in the order they're drawn (back to front). */
 export interface Timeline {
   type: "timeline";
