@@ -760,6 +760,8 @@ export const FlowchartToExcalidrawSkeletonConverter = new GraphConverter({
     });
 
     // Edges
+    // Parallel edges join the same two nodes: each keeps its own arrow id
+    const arrowIds = new Set<string>();
     graph.edges.forEach((edge) => {
       const groupIds: string[] = [];
 
@@ -850,7 +852,11 @@ export const FlowchartToExcalidrawSkeletonConverter = new GraphConverter({
         ? transformedReflectionPoints[0].y
         : startY + getVerticalOffset(verticalExpansions, startY);
 
-      const arrowId = `${edge.start}_${edge.end}`;
+      let arrowId = `${edge.start}_${edge.end}`;
+      for (let i = 1; arrowIds.has(arrowId); i++) {
+        arrowId = `${edge.start}_${edge.end}_${i}`;
+      }
+      arrowIds.add(arrowId);
       const containerElement: ValidLinearElement = {
         id: arrowId,
         type: "arrow",
