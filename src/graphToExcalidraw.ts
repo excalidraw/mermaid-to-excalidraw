@@ -12,6 +12,8 @@ import {
   Gantt,
   QuadrantChart,
   Timeline,
+  MindMap,
+  Requirement,
 } from "./interfaces.js";
 import { SequenceToExcalidrawSkeletonConvertor } from "./converter/types/sequence.js";
 import { classToExcalidrawSkeletonConvertor } from "./converter/types/class.js";
@@ -20,6 +22,8 @@ import { stateToExcalidrawSkeletonConvertor } from "./converter/types/state.js";
 import { ganttToExcalidrawSkeletonConvertor } from "./converter/types/gantt.js";
 import { quadrantToExcalidrawSkeletonConvertor } from "./converter/types/quadrant.js";
 import { timelineToExcalidrawSkeletonConvertor } from "./converter/types/timeline.js";
+import { mindMapToExcalidrawSkeletonConvertor } from "./converter/types/mindmap.js";
+import { requirementToExcalidrawSkeletonConvertor } from "./converter/types/requirement.js";
 import { normalizeLinearElementPoints } from "./utils.js";
 
 /**
@@ -36,7 +40,9 @@ export const graphToExcalidraw = (
     | State
     | Gantt
     | QuadrantChart
-    | Timeline,
+    | Timeline
+    | MindMap
+    | Requirement,
   options: ExcalidrawConfig = {}
 ): MermaidToExcalidrawResult => {
   const result = (() => {
@@ -73,6 +79,12 @@ export const graphToExcalidraw = (
         return quadrantToExcalidrawSkeletonConvertor.convert(graph, options);
       }
 
+      case "requirement": {
+        return requirementToExcalidrawSkeletonConvertor.convert(graph, options);
+      }
+      case "mindmap": {
+        return mindMapToExcalidrawSkeletonConvertor.convert(graph, options);
+      }
       case "timeline": {
         return timelineToExcalidrawSkeletonConvertor.convert(graph, options);
       }
