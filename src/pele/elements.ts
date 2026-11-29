@@ -119,6 +119,8 @@ export const readEdge = (group: Element, root: Element) => {
     route: simplifyRoute(extendRouteToMarkers(path, markers, root)),
     hasStartMarker: startMarkers.length > 0,
     hasEndMarker: endMarkers.length > 0,
+    startMarkerKind: startMarkers[0]?.kind,
+    endMarkerKind: endMarkers[0]?.kind,
   };
 };
 

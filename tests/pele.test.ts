@@ -1192,8 +1192,14 @@ describe("parsePele sequence diagrams", () => {
   A->B: open
   A->>B: arrow
   A-->>B: dotted
-  A<<->>B: both`);
+  A<<->>B: both
+  A-)B: async
+  A--)B: dotted async
+  A-xB: lost
+  A--xB: dotted lost`);
 
+    // The head keeps the message type: filled triangle, open arrow (async),
+    // bar (cross)
     expect(
       sequence.arrows.map(({ startArrowhead, endArrowhead, strokeStyle }) => [
         startArrowhead,
@@ -1202,9 +1208,13 @@ describe("parsePele sequence diagrams", () => {
       ])
     ).toEqual([
       [null, null, "solid"],
+      [null, "triangle", "solid"],
+      [null, "triangle", "dotted"],
+      ["triangle", "triangle", "solid"],
       [null, "arrow", "solid"],
       [null, "arrow", "dotted"],
-      ["arrow", "arrow", "solid"],
+      [null, "bar", "solid"],
+      [null, "bar", "dotted"],
     ]);
   });
 
