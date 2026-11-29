@@ -25,6 +25,7 @@ import {
   Requirement,
   Architecture,
   Kanban,
+  C4,
   type MermaidConfig,
 } from "../interfaces.js";
 import { withLineBreakFallback } from "../text.js";
@@ -393,6 +394,7 @@ export const parsePele = async (
   | Requirement
   | Architecture
   | Kanban
+  | C4
   | GraphImage
 > => {
   config = resolveElbow(definition, config);
@@ -454,6 +456,13 @@ export const parsePele = async (
         return parsePeleRequirement(parseSvg(svg), {
           fontSize: config.fontSize ?? DEFAULT_FONT_SIZE,
           measureText: measureExcalifontText,
+        });
+      }
+      case "c4": {
+        const { parsePeleC4 } = await loadDiagramType("c4");
+        const { svg } = render(model, getModelRenderOptions(model, config));
+        return parsePeleC4(model as never, parseSvg(svg), {
+          fontSize: config.fontSize ?? DEFAULT_FONT_SIZE,
         });
       }
       case "kanban": {

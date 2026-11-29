@@ -30,6 +30,7 @@ export const TESTCASE_TYPES = [
   "requirement",
   "architecture",
   "kanban",
+  "c4",
 ] as const;
 
 export type TestCaseType = (typeof TESTCASE_TYPES)[number];

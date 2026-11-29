@@ -335,6 +335,59 @@ export interface TimelinePeriod extends TimelineBox {
   events: TimelineBox[];
 }
 
+/** A person, system, container or component of a C4 diagram */
+export interface C4Shape {
+  /** Its alias */
+  id: string;
+  /** Pele's kind, e.g. `person`, `system_db`, `external_container` */
+  kind: string;
+  label: string;
+  descr?: string;
+  techn?: string;
+  /** The «stereotype» Pele shows */
+  stereotype?: string;
+  /** The boundary it's in */
+  parent?: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface C4Boundary {
+  id: string;
+  label: string;
+  /** ENTERPRISE, SYSTEM, CONTAINER or a custom type */
+  type: string;
+  parent?: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface C4Rel {
+  /** `rel`, `birel`, `rel_u`, … */
+  type: string;
+  from: string;
+  to: string;
+  label?: string;
+  techn?: string;
+  descr?: string;
+  route: Position[];
+}
+
+/** A C4 diagram (C4Context, C4Container, C4Component, …). */
+export interface C4 {
+  type: "c4";
+  c4Type: string;
+  title?: string;
+  shapes: C4Shape[];
+  boundaries: C4Boundary[];
+  rels: C4Rel[];
+  fontSize: number;
+}
+
 export interface KanbanColumn {
   id: string;
   label: string;

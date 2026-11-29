@@ -15,6 +15,7 @@ import {
   MindMap,
   Architecture,
   Kanban,
+  C4,
   Requirement,
 } from "./interfaces.js";
 import { SequenceToExcalidrawSkeletonConvertor } from "./converter/types/sequence.js";
@@ -27,6 +28,7 @@ import { timelineToExcalidrawSkeletonConvertor } from "./converter/types/timelin
 import { mindMapToExcalidrawSkeletonConvertor } from "./converter/types/mindmap.js";
 import { architectureToExcalidrawSkeletonConvertor } from "./converter/types/architecture.js";
 import { kanbanToExcalidrawSkeletonConvertor } from "./converter/types/kanban.js";
+import { c4ToExcalidrawSkeletonConvertor } from "./converter/types/c4.js";
 import { requirementToExcalidrawSkeletonConvertor } from "./converter/types/requirement.js";
 import { normalizeLinearElementPoints } from "./utils.js";
 
@@ -48,7 +50,8 @@ export const graphToExcalidraw = (
     | MindMap
     | Requirement
     | Architecture
-    | Kanban,
+    | Kanban
+    | C4,
   options: ExcalidrawConfig = {}
 ): MermaidToExcalidrawResult => {
   const result = (() => {
@@ -87,6 +90,9 @@ export const graphToExcalidraw = (
 
       case "requirement": {
         return requirementToExcalidrawSkeletonConvertor.convert(graph, options);
+      }
+      case "c4": {
+        return c4ToExcalidrawSkeletonConvertor.convert(graph, options);
       }
       case "kanban": {
         return kanbanToExcalidrawSkeletonConvertor.convert(graph, options);

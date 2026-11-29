@@ -59,6 +59,7 @@ describe("bundles", () => {
     }
     expect(types.flatMap((chunkTypes) => [...chunkTypes]).sort()).toEqual([
       "architecture",
+      "c4",
       "class",
       "er",
       "flowchart",
