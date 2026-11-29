@@ -1,0 +1,13 @@
+C4Container
+  title Online shop containers
+  Person(customer, "Customer")
+  System_Boundary(shop, "Online shop") {
+    Container(web, "Web app", "TypeScript", "Pages and checkout")
+    ContainerDb(db, "Orders", "PostgreSQL", "Orders and customers")
+    ContainerQueue(q, "Mail queue", "RabbitMQ", "Order emails")
+  }
+  Container_Ext(pay, "Payments", "REST", "Card provider")
+  Rel(customer, web, "buys from", "HTTPS")
+  Rel(web, pay, "charges")
+  Rel(web, db, "reads/writes", "SQL")
+  Rel(web, q, "sends")

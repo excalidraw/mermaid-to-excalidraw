@@ -23,7 +23,8 @@ Convert [Mermaid](https://mermaid.js.org) diagram definitions into Excalidraw el
 ## Features
 
 - ✏️ **Editable result**: nodes become shapes, edges become arrows bound to them, labels stay where the layout put them.
-- 📊 **Many diagram types**: flowcharts (including `swimlane-beta`), sequence, class, ER and state diagrams, Gantt charts, quadrant charts and timelines. Other types are inserted as an image.
+- 📊 **Many diagram types**: flowcharts (including `swimlane-beta`), sequence, class, ER and state diagrams, Gantt charts, quadrant charts, timelines, mindmaps, requirement diagrams, `architecture-beta`, kanban boards and C4 diagrams. Other types are inserted as an image.
+- 🔁 **And back**: `@excalidraw/mermaid-to-excalidraw/reverse` reads an edited scene as Mermaid again, says what changed, and for flowcharts edits the original definition in place (see [Back to Mermaid](#back-to-mermaid)).
 - 🎨 **Styles carry over**: `style`, `classDef` and `class` colors, `click` links, and edges as elbow arrows on request.
 - ⚡ **No Mermaid runtime**: [Pele](https://pele.run) parses and lays diagrams out without rendering them into the page, and each diagram type's code loads on first use.
 
@@ -63,6 +64,39 @@ try {
 ```
 
 No code needed? The [Excalidraw CLI](https://github.com/excalidraw/cli) runs it from your terminal: `npx @excalidraw/cli mermaid flow.mmd --out flow.excalidraw`.
+
+## Back to Mermaid
+
+The reverse direction is its own entry point, so the main bundle doesn't carry it:
+
+```ts
+import {
+  excalidrawToMermaid,
+  tagMermaidElements,
+  diffDiagrams,
+  formatChange,
+  patchMermaid,
+} from "@excalidraw/mermaid-to-excalidraw/reverse";
+
+// When you insert the diagram, keep where each element came from.
+const inserted = tagMermaidElements(convertToExcalidrawElements(elements));
+
+// Later: read the original and the edited scene the same way, then compare.
+const before = excalidrawToMermaid(inserted, { definition });
+const after = excalidrawToMermaid(editedElements, { definition });
+const changes = diffDiagrams(before.graph!, after.graph!);
+changes.map(formatChange); // e.g. 'renamed C: "Check" -> "Recheck"'
+
+// Flowcharts only: apply the changes to the definition itself, so comments,
+// styles and untouched statements stay as written.
+const patch = patchMermaid(definition, before.graph!, after.graph!, changes);
+// patch.status: "unchanged" | "applied" | "partial" | "unsupported"
+// patch.unapplied lists each change it could not make, with the reason.
+```
+
+- `excalidrawToMermaid(...).mermaid` writes a new definition from the drawing alone. It works on any scene, tagged or not, and its `notes` name what it couldn't place (free drawing, stray text). It is an export: anything the drawing doesn't show, like comments or unsupported statements, is not in it.
+- Tags live in `customData.mermaid` (`v: 1`, with the element's `origin` id). A copied element keeps the tag but not the origin, so the reader treats it as a new node instead of the one it was copied from. For elements that go into a library, tag them with `tagMermaidElements(elements, { ids: false })`: a piece dragged in from the library is then always a new node.
+- `verifyPatch` draws the patched definition again, reads it, and returns whatever still differs from the edited scene: empty when the patch says what the drawing says. Use it before you replace a definition unattended.
 
 ## Documentation
 

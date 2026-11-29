@@ -1,0 +1,39 @@
+requirementDiagram
+  requirement base {
+    id: 1
+    text: "the base requirement"
+    risk: medium
+    verifymethod: analysis
+  }
+  interfaceRequirement api {
+    id: 1.1
+    text: "an interface"
+    risk: low
+    verifymethod: demonstration
+  }
+  performanceRequirement speed {
+    id: 1.2
+    text: "fast enough"
+    risk: high
+    verifymethod: test
+  }
+  physicalRequirement box {
+    id: 1.3
+    text: "fits the rack"
+    risk: low
+    verifymethod: inspection
+  }
+  designConstraint rust {
+    id: 1.4
+    text: "written in Rust"
+    risk: low
+    verifymethod: inspection
+  }
+  element tests {
+    type: "test suite"
+  }
+  api - contains -> base
+  speed - refines -> base
+  box - traces -> base
+  rust - copies -> base
+  tests - verifies -> speed
