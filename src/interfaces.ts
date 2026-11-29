@@ -335,6 +335,35 @@ export interface TimelinePeriod extends TimelineBox {
   events: TimelineBox[];
 }
 
+/** A requirement or an element of a requirement diagram, where Pele placed it */
+export interface RequirementBox {
+  id: string;
+  /** The keyword declaring it: `requirement`, `functionalRequirement`, …, `element` */
+  kind: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  /** Where the line under its name is */
+  dividerY?: number;
+}
+
+export type RequirementText = Text & {
+  role: "stereotype" | "name" | "field" | "value";
+  /** The box's id */
+  box: string;
+  /** A field's name as Pele shows it, e.g. `Verification` */
+  key?: string;
+};
+
+/** A requirement diagram: boxes, their texts, and relationship arrows. */
+export interface Requirement {
+  type: "requirement";
+  boxes: RequirementBox[];
+  texts: RequirementText[];
+  arrows: (Arrow & { relation: string; src?: string; dst?: string })[];
+}
+
 /** How Mermaid draws a mindmap node (`[]` square, `()` rounded, `(())` circle, `))((` bang, `)(` cloud, `{{}}` hexagon) */
 export type MindMapShape =
   | "default"

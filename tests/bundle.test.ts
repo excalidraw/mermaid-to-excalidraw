@@ -64,6 +64,7 @@ describe("bundles", () => {
       "gantt",
       "mindmap",
       "quadrant",
+      "requirement",
       "sequence",
       "state",
       "timeline",

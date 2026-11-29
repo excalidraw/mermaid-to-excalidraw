@@ -27,6 +27,7 @@ export const TESTCASE_TYPES = [
   "quadrant",
   "timeline",
   "mindmap",
+  "requirement",
 ] as const;
 
 export type TestCaseType = (typeof TESTCASE_TYPES)[number];

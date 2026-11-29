@@ -1,0 +1,20 @@
+requirementDiagram
+  requirement session_timeout {
+    id: R1
+    text: "A session expires after 30 minutes idle."
+    risk: high
+    verifymethod: test
+  }
+  functionalRequirement logout {
+    id: R2
+    text: "A user can log out at any time."
+    risk: low
+    verifymethod: inspection
+  }
+  element auth_service {
+    type: service
+    docref: "docs/auth.md"
+  }
+  auth_service - satisfies -> session_timeout
+  auth_service - satisfies -> logout
+  logout - derives -> session_timeout
