@@ -29,6 +29,7 @@ export const TESTCASE_TYPES = [
   "mindmap",
   "requirement",
   "architecture",
+  "kanban",
 ] as const;
 
 export type TestCaseType = (typeof TESTCASE_TYPES)[number];

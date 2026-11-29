@@ -63,6 +63,7 @@ describe("bundles", () => {
       "er",
       "flowchart",
       "gantt",
+      "kanban",
       "mindmap",
       "quadrant",
       "requirement",

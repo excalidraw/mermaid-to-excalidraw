@@ -20,6 +20,7 @@ const DIAGRAM_TYPES = {
   timeline: () => import("./timeline.js"),
   mindmap: () => import("./mindmap.js"),
   architecture: () => import("./architecture.js"),
+  kanban: () => import("./kanban.js"),
   requirement: () => import("./requirement.js"),
 } satisfies Partial<Record<ParsedDiagramModel["type"], () => Promise<unknown>>>;
 
@@ -50,6 +51,7 @@ const GRAPH_DIAGRAM_TYPES: Record<
   timeline: "timeline",
   mindmap: "mindmap",
   architecture: "architecture",
+  kanban: "kanban",
   requirement: "requirement",
 };
 

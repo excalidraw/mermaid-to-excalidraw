@@ -335,6 +335,31 @@ export interface TimelinePeriod extends TimelineBox {
   events: TimelineBox[];
 }
 
+export interface KanbanColumn {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface KanbanCard extends KanbanColumn {
+  /** Its column's id */
+  column: string;
+  ticket?: string;
+  priority?: string;
+  assigned?: string;
+}
+
+/** A kanban board: its columns and their cards, where Pele placed them. */
+export interface Kanban {
+  type: "kanban";
+  columns: KanbanColumn[];
+  cards: KanbanCard[];
+  fontSize: number;
+}
+
 /** A group, service or junction of an architecture diagram, where Pele placed it */
 export interface ArchitectureBox {
   id: string;

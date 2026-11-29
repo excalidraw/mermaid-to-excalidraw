@@ -24,6 +24,7 @@ import {
   MindMap,
   Requirement,
   Architecture,
+  Kanban,
   type MermaidConfig,
 } from "../interfaces.js";
 import { withLineBreakFallback } from "../text.js";
@@ -391,6 +392,7 @@ export const parsePele = async (
   | MindMap
   | Requirement
   | Architecture
+  | Kanban
   | GraphImage
 > => {
   config = resolveElbow(definition, config);
@@ -452,6 +454,13 @@ export const parsePele = async (
         return parsePeleRequirement(parseSvg(svg), {
           fontSize: config.fontSize ?? DEFAULT_FONT_SIZE,
           measureText: measureExcalifontText,
+        });
+      }
+      case "kanban": {
+        const { parsePeleKanban } = await loadDiagramType("kanban");
+        const { svg } = render(model, getModelRenderOptions(model, config));
+        return parsePeleKanban(model as never, parseSvg(svg), {
+          fontSize: config.fontSize ?? DEFAULT_FONT_SIZE,
         });
       }
       case "architecture": {
